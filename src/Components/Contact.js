@@ -17,14 +17,47 @@ const Contact = ({ data }) => {
     var contactMessage = data.contactmessage;
   }
 
-  const submitForm = () => {
-    window.open(
-      `mailto:${contactEmail}?subject=${encodeURIComponent(
-        subject
-      )}&body=${encodeURIComponent(name)} (${encodeURIComponent(
-        email
-      )}): ${encodeURIComponent(message)}`
-    );
+  const submitForm = async (e) => {
+    e.preventDefault();
+    
+    if (!name || !email || !message) {
+      document.getElementById('message-warning').style.display = 'block';
+      document.getElementById('message-success').style.display = 'none';
+      return;
+    }
+
+    const formData = {
+      name: name,
+      email: email,
+      subject: subject,
+      message: message
+    };
+
+    try {
+      const response = await fetch('https://formspree.io/f/xwvwdazw', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
+
+      if (response.ok) {
+        document.getElementById('message-success').style.display = 'block';
+        document.getElementById('message-warning').style.display = 'none';
+        setName('');
+        setEmail('');
+        setSubject('');
+        setMessage('');
+      } else {
+        document.getElementById('message-warning').style.display = 'block';
+        document.getElementById('message-success').style.display = 'none';
+      }
+    } catch (error) {
+      document.getElementById('message-warning').style.display = 'block';
+      document.getElementById('message-success').style.display = 'none';
+    }
   };
 
   return (
@@ -51,12 +84,12 @@ const Contact = ({ data }) => {
                 </label>
                 <input
                   type="text"
-                  defaultValue=""
                   value={name}
                   size="35"
                   id="contactName"
                   name="contactName"
                   onChange={(e) => setName(e.target.value)}
+                  placeholder="Your Name"
                 />
               </div>
 
@@ -65,13 +98,13 @@ const Contact = ({ data }) => {
                   Email <span className="required">*</span>
                 </label>
                 <input
-                  type="text"
-                  defaultValue=""
+                  type="email"
                   value={email}
                   size="35"
                   id="contactEmail"
                   name="contactEmail"
                   onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Your Email"
                 />
               </div>
 
@@ -79,12 +112,12 @@ const Contact = ({ data }) => {
                 <label htmlFor="contactSubject">Subject</label>
                 <input
                   type="text"
-                  defaultValue=""
                   value={subject}
                   size="35"
                   id="contactSubject"
                   name="contactSubject"
                   onChange={(e) => setSubject(e.target.value)}
+                  placeholder="Subject"
                 />
               </div>
 
@@ -99,6 +132,7 @@ const Contact = ({ data }) => {
                   onChange={(e) => setMessage(e.target.value)}
                   id="contactMessage"
                   name="contactMessage"
+                  placeholder="Your Message"
                 ></textarea>
               </div>
 
@@ -110,8 +144,8 @@ const Contact = ({ data }) => {
             </fieldset>
           </form>
 
-          <div id="message-warning"> Error boy</div>
-          <div id="message-success">
+          <div id="message-warning" style={{display: 'none'}}> Error! Please try again.</div>
+          <div id="message-success" style={{display: 'none'}}>
             <i className="fa fa-check"></i>Your message was sent, thank you!
             <br />
           </div>

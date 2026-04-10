@@ -3,9 +3,9 @@ import React from "react";
 const Resume = ({ data }) => {
   if (data) {
     var skillmessage = data.skillmessage;
-    var education = data.education.map(function (education) {
+    var education = data.education.map(function (education, index) {
       return (
-        <div key={education.school}>
+        <div key={`education-${index}`}>
           <h3>{education.school}</h3>
           <p className="info">
             {education.degree} <span>&bull;</span>
