@@ -15,7 +15,7 @@
       "zip": ""
     },
     "website": "",
-    "resumedownload": "https://drive.google.com/file/d/18bnDEqWnqC40zIxI_xb8N-rPmpkRovEa/view?usp=drive_link",
+    "resumedownload": "https://drive.google.com/file/d/1kX6zhEUAyrbzEbuhbEOgQf8KQf1firrk/view?usp=drive_link",
     "social": [
       {
         "name": "linkedin",
@@ -47,10 +47,16 @@
     ],
     "work": [
       {
+        "company": "Talentrise Technokrate",
+        "title": "Frontend Developer Intern",
+        "years": "May 2026 - Present",
+        "description": "Contributed to multiple production React applications, with primary ownership of a Staff Management ERP and Real Estate Admin Panel. Engineered a reusable Axios API layer with request and response interceptors for automatic token injection and error handling. Implemented authentication workflows using Zustand and TanStack Query. Integrated property creation and retrieval APIs connecting frontend workflows with live backend services."
+      },
+      {
         "company": "Infotact Solutions",
         "title": "Web Development Intern",
         "years": "Feb 2025 - May 2025",
-        "description": "Built a 2-role LMS (Instructor & Student) covering course lifecycle. Secured backend using Clerk RBAC + JWT (100% protected routes). Developed 10+ REST APIs using MVC architecture. Improved API performance by ~30% using async optimization."
+        "description": "Built a two-role Learning Management System for Instructors and Students, supporting course creation, enrollment, and progress tracking. Implemented role-based access control using Clerk and JWT to protect backend routes. Developed 10+ REST API endpoints using Node.js, Express.js, MongoDB, Mongoose, and an MVC-based backend architecture."
       }
     ],
     "skills": [

@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 
 const About = ({ data }) => {
   if (data) {
@@ -16,7 +17,13 @@ const About = ({ data }) => {
 
   return (
     <section id="about">
-      <div className="row">
+      <motion.div 
+        className="row"
+        initial={{ opacity: 0, y: 50 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.8 }}
+      >
         <div className="three columns">
           <img
             className="profile-pic"
@@ -47,14 +54,19 @@ const About = ({ data }) => {
             </div>
             <div className="columns download">
               <p>
-                <a href={resumeDownload} className="button">
+                <motion.a 
+                  href={resumeDownload} 
+                  className="button"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
                   <i className="fa fa-download"></i>Download Resume
-                </a>
+                </motion.a>
               </p>
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 };

@@ -1,11 +1,17 @@
 import React from "react";
+import { motion } from "framer-motion";
 
 const Portfolio = ({ data }) => {
   if (data) {
     var projects = data.projects.map(function (projects) {
       var projectImage = projects.image;
       return (
-        <div key={projects.title} className="columns portfolio-item">
+        <motion.div 
+          key={projects.title} 
+          className="columns portfolio-item"
+          whileHover={{ scale: 1.05 }} 
+          transition={{ type: "spring", stiffness: 300 }}
+        >
           <div className="item-wrap">
             <a href={projects.url} title={projects.title}>
               <img alt={projects.title} src={projectImage} />
@@ -20,13 +26,19 @@ const Portfolio = ({ data }) => {
               </div>
             </a>
           </div>
-        </div>
+        </motion.div>
       );
     });
   }
 
   return (
-    <section id="portfolio">
+    <motion.section 
+      id="portfolio"
+      initial={{ opacity: 0, y: 50 }} 
+      whileInView={{ opacity: 1, y: 0 }} 
+      viewport={{ once: true, amount: 0.3 }} 
+      transition={{ duration: 0.8 }}
+    >
       <div className="row">
         <div className="twelve columns collapsed">
           <h1>Check Out Some of My Works.</h1>
@@ -39,7 +51,7 @@ const Portfolio = ({ data }) => {
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 
